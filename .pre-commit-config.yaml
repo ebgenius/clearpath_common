@@ -27,7 +27,7 @@ repos:
       - id: fix-byte-order-marker
 
   - repo: https://github.com/streetsidesoftware/cspell-cli
-    rev: v10.4.0
+    rev: v10.5.0
     hooks:
       - id: cspell # Spell check changed files
         args:
@@ -52,7 +52,7 @@ repos:
         additional_dependencies: ["@cspell/dict-en-ca"]
 
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.50.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint
         args: ["--disable", "MD013", "MD024", "MD036", "--"]
