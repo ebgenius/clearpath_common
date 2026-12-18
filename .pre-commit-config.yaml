@@ -1,4 +1,4 @@
-# cspell:ignore EDITMSG
+# cspell:ignore EDITMSG meshkit
 ci:
   autoupdate_schedule: weekly
 
@@ -30,6 +30,7 @@ repos:
     rev: v10.5.0
     hooks:
       - id: cspell # Spell check changed files
+        exclude: '^meshkit\.lock\.json$'
         args:
           - --no-must-find-files
           - --no-progress
