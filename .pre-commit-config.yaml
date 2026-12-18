@@ -30,6 +30,39 @@ repos:
     rev: v10.5.0
     hooks:
       - id: cspell # Spell check changed files
+        exclude: '^meshkit\.lock\.json        args:
+          - --no-must-find-files
+          - --no-progress
+          - --no-summary
+          - --show-context
+          - --show-suggestions
+          - --gitignore
+          - --files # this needs to be the last argument so that the paths are passed correctly.
+        additional_dependencies: ["@cspell/dict-en-ca"]
+      - id: cspell # Spell check the commit message
+        name: check commit message spelling
+        args:
+          - --no-must-find-files
+          - --no-progress
+          - --no-summary
+          - --files
+          - .git/COMMIT_EDITMSG
+        stages: [commit-msg]
+        always_run: true # This might not be necessary.
+        additional_dependencies: ["@cspell/dict-en-ca"]
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
+        args: ["--disable", "MD013", "MD024", "MD036", "--"]
+
+  - repo: https://github.com/PyCQA/flake8
+    rev: 7.5.0
+    hooks:
+      - id: flake8
+        args: ["--max-line-length=100"]
+
         args:
           - --no-must-find-files
           - --no-progress
