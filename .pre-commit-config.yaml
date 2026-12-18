@@ -1,4 +1,4 @@
-# cspell:ignore EDITMSG
+# cspell:ignore EDITMSG meshkit
 ci:
   autoupdate_schedule: weekly
 
